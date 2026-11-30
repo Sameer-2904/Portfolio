@@ -1242,6 +1242,82 @@
     .pw-info{ transition:none !important; }
   }
 
+
+  /* ---------- Spiral Flux (Selected builds) ---------- */
+  .sf-wrap{ display:flex; flex-direction:column; align-items:center; padding:8px 0 16px; position:relative; }
+  .sf-stage{
+    position:relative; width:100%; height:600px;
+    perspective:1900px; perspective-origin:50% 44%;
+    overflow:hidden; border-radius:22px;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(76,201,240,.10), transparent 72%),
+      var(--panel-alt);
+    border:1px solid rgba(76,201,240,.18);
+    box-shadow:0 8px 32px rgba(76,201,240,.08), inset 0 0 24px rgba(76,201,240,.04);
+    cursor:grab; touch-action:pan-y;
+    user-select:none; -webkit-user-select:none;
+  }
+  .sf-stage.is-drag{ cursor:grabbing; }
+  .sf-helix{
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform-style:preserve-3d;
+    transform:rotateX(-5deg);
+  }
+  .sf-card{
+    position:absolute; left:0; top:0; width:0; height:0;
+    transform-style:preserve-3d; cursor:pointer; outline:none;
+  }
+  .sf-sl{
+    position:absolute; overflow:hidden;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  /* Tile = project photo (background-image) with a themed placeholder underneath until the photo exists */
+  .sf-art{
+    position:absolute; top:0; display:block; overflow:hidden;
+    background-color:var(--panel);
+    background-size:cover; background-position:center;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 42%, transparent);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+  }
+  .sf-ph{
+    position:absolute; inset:0;
+    background:linear-gradient(150deg, color-mix(in srgb, var(--c) 28%, var(--panel)) 0%, var(--panel-alt) 80%);
+  }
+  .sf-ghost{
+    position:absolute; right:6%; bottom:-8%; line-height:1; font-weight:700;
+    color:color-mix(in srgb, var(--c) 16%, transparent);
+  }
+  .sf-card.has-img .sf-ph{ display:none; }
+  .sf-art::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:58%;
+    background:linear-gradient(to bottom, rgba(8,12,24,0), rgba(8,12,24,.88));
+  }
+  .sf-top{ position:absolute; z-index:2; top:7%; left:6%; right:6%; display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .sf-no{ font-family:'JetBrains Mono',monospace; font-weight:600; letter-spacing:.06em; color:var(--c); }
+  .sf-dom{
+    font-family:'JetBrains Mono',monospace; letter-spacing:.08em; padding:.28em .6em; border-radius:4px;
+    color:var(--c); border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    background:color-mix(in srgb, rgba(8,12,24,.55) 100%, transparent);
+  }
+  .sf-cap{
+    position:absolute; z-index:2; left:6%; right:6%; bottom:7%;
+    font-weight:600; line-height:1.2; color:var(--text);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .sf-card.is-sel .sf-art{ box-shadow:inset 0 0 0 2px var(--c), inset 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+  .sf-card:focus-visible .sf-art{ box-shadow:inset 0 0 0 2px var(--c); }
+  .sf-hint{
+    margin:12px 0 0;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+    letter-spacing:.04em; text-align:center;
+  }
+  @media(max-width:700px){
+    .sf-stage{ height:470px; perspective:1300px; border-radius:16px; }
+  }
+
+  /* ---------- Dotted handshake (contact) ---------- */
+  .hs-canvas{ display:block; width:100%; height:clamp(170px,26vw,270px); margin:4px auto 6px; }
+
   /* ---------- Projects ---------- */
   .proj-grid{display:grid; grid-template-columns:1fr; gap:20px;}
   @media(min-width:700px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
@@ -1869,7 +1945,7 @@
     transition:opacity .6s ease;
   }
   #bgFX.active{
-    opacity:.32;
+    opacity:.5;
   }
   #scrollProgress{
     position:fixed;
@@ -1882,7 +1958,34 @@
     transition:width .08s linear;
   }
   @media (prefers-reduced-motion: reduce){
-    #bgFX.active{ opacity:.25; }
+    #bgFX.active{ opacity:.35; }
+  }
+
+  /* ---------- Frosted surfaces: translucent tint so the code rain shows through AND text stays readable ---------- */
+  header{ background:rgba(11,17,32,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 8px 32px rgba(0,0,0,.25); }
+  .terminal-wrap{ background:rgba(8,13,24,.62); }
+  .terminal{ background:rgba(13,21,38,.62); }
+  .about-text{ background:rgba(11,17,32,.58); }
+  .stat, .cert-group{ background:rgba(15,23,41,.58); }
+  .id-card, .skill-panel, .build-card, .achieve-row, .edu-card, .pw-info{ background:rgba(19,27,46,.62); }
+  .htl-card{ background:linear-gradient(160deg, rgba(19,27,46,.64) 0%, rgba(15,23,41,.6) 100%); }
+  .pw-face{ background:radial-gradient(circle at 40% 35%, rgba(19,27,46,.72), rgba(11,17,32,.62)); }
+  .sf-stage{
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(76,201,240,.10), transparent 72%),
+      rgba(15,23,41,.5);
+  }
+  .contact-panel{
+    background:linear-gradient(135deg, rgba(19,27,46,.62) 0%, rgba(15,23,41,.58) 100%);
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  .hero-scrim{
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(11,17,32,0.88) 30%, rgba(11,17,32,0.42) 58%, rgba(11,17,32,0.08) 100%),
+      linear-gradient(to bottom, rgba(11,17,32,0.05) 0%, rgba(11,17,32,0.05) 70%, rgba(11,17,32,0.5) 100%);
+  }
+  @media(max-width:760px){
+    .hero-scrim{ background:linear-gradient(180deg, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.88) 55%, rgba(11,17,32,0.5) 100%); }
   }
 
   /* ---------- Sentinel eyes (fun mouse-tracking widget) ---------- */
@@ -2260,74 +2363,6 @@
           <div class="section-tag">// 02 — featured</div>
           <h2>Highlighted builds</h2>
         </div>
-        <div class="featured-grid">
-          <div class="featured-card reveal">
-            <div class="featured-media" data-emoji="📊">
-              <img src="./certificates/Smart City.png" alt="Smart City Mobility Intelligence Platform — Power BI dashboard screenshot" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
-            </div>
-            <div class="featured-content">
-              <div class="featured-badge">📊 DATA / ANALYTICS</div>
-              <h3 class="featured-title">Smart City Mobility Intelligence Platform</h3>
-              <p class="featured-desc">Aggregates 5 datasets into a comprehensive Power BI dashboard enabling data-driven urban mobility decisions with real-time traffic, weather, emissions, transit and parking insights.</p>
-              <div class="featured-tech">Power BI · Python · SQL · Data Visualization</div>
-              <div class="featured-actions">
-                <a class="btn btn-primary" href="https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform" target="_blank" rel="noopener">View Repository ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="featured-card reveal">
-            <div class="featured-media" data-emoji="🍽️">
-              <img src="./certificates/dine-luxe.png" alt="Dine-Luxe — restaurant discovery platform screenshot" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
-            </div>
-            <div class="featured-content">
-              <div class="featured-badge">🍽️ WEB / FULLSTACK</div>
-              <h3 class="featured-title">Dine-Luxe</h3>
-              <p class="featured-desc">Full-stack restaurant discovery platform with React frontend, Flask backend, and intelligent recommendation engine. Features real-time inventory and secure authentication.</p>
-              <div class="featured-tech">React · Flask · REST API · Database Design</div>
-              <div class="featured-actions">
-                <a class="btn btn-primary" href="https://sameer-2904.github.io/Dine-Luxe/" target="_blank" rel="noopener">Live Demo ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="featured-card reveal">
-            <div class="featured-media" data-emoji="🔒">
-              <img src="./certificates/network-ids.png" alt="Network Intrusion Detection System — alert dashboard screenshot" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
-            </div>
-            <div class="featured-content">
-              <div class="featured-badge">🔒 SECURITY / SOC</div>
-              <h3 class="featured-title">Network Intrusion Detection System</h3>
-              <p class="featured-desc">Real-time network monitor that detects port scanning, brute-force login attempts and DoS-pattern behavior. Persists structured alerts and surfaces them on a Flask dashboard for immediate investigation.</p>
-              <div class="featured-tech">Python · Flask · Network Monitoring · Real-time Detection</div>
-              <div class="featured-actions">
-                <a class="btn btn-primary" href="https://github.com/Sameer-2904/IDS" target="_blank" rel="noopener">View Repository ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="featured-card reveal">
-            <div class="featured-media" data-emoji="🔐">
-              <img src="./certificates/secure-auth-mfa.png" alt="Secure Authentication System with MFA — screenshot" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
-            </div>
-            <div class="featured-content">
-              <div class="featured-badge">🔐 SECURITY / AUTH</div>
-              <h3 class="featured-title">Secure Authentication System with MFA</h3>
-              <p class="featured-desc">Production-grade authentication service featuring JWT tokens, TOTP-based multi-factor authentication, secure password hashing, and session management. Ready for deployment.</p>
-              <div class="featured-tech">Python · Flask · JWT · TOTP · Security Best Practices</div>
-              <div class="featured-actions">
-                <a class="btn btn-primary" href="https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA" target="_blank" rel="noopener">View Repository ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-tag">// 03 — projects</div>
-          <h2>Selected builds</h2>
-        </div>
-
         <div class="proj-wheel-wrap reveal">
           <!-- Wheel machine — items injected by JS based on projects array -->
           <div class="pw-machine" id="pwMachine" aria-label="Project wheel navigator">
@@ -2357,6 +2392,32 @@
             <div class="pw-info-desc" id="pwInfoDesc"></div>
             <div class="pw-info-stack" id="pwInfoStack"></div>
             <div class="pw-info-links" id="pwInfoLinks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-tag">// 03 — projects</div>
+          <h2>Selected builds</h2>
+        </div>
+
+        <div class="sf-wrap reveal">
+          <div class="sf-stage" id="sfStage" role="region" aria-label="Spiral Flux project gallery">
+            <div class="sf-helix" id="sfHelix"></div>
+          </div>
+          <p class="sf-hint">// hover to pause · drag to spin · click a card</p>
+
+          <div class="pw-info" id="sfInfo" aria-live="polite" aria-atomic="true">
+            <div class="pw-info-top">
+              <div class="pw-info-title" id="sfInfoTitle"></div>
+              <div class="pw-info-tag" id="sfInfoTag"></div>
+            </div>
+            <div class="pw-info-desc" id="sfInfoDesc"></div>
+            <div class="pw-info-stack" id="sfInfoStack"></div>
+            <div class="pw-info-links" id="sfInfoLinks"></div>
           </div>
         </div>
       </div>
@@ -3096,6 +3157,7 @@
             <div class="lens"><div class="pupil"></div></div>
             <div class="lens"><div class="pupil"></div></div>
           </div>
+          <canvas class="hs-canvas" id="hsCanvas" role="img" aria-label="Two hands made of dots shaking hands"></canvas>
           <h2 class="glitch-heading">Let's build something</h2>
           <p>Open to freelance projects, full-time opportunities, internships, and collaboration.</p>
           <p class="mono" style="margin-top:12px;">sameersinghtanwar3@gmail.com · +91 7792052573</p>
@@ -3904,7 +3966,7 @@
   // ---------- Projects data ----------
   // ---------- Projects Wheel ----------
   (function(){
-    const projects = [
+    const allProjects = window.__SB_PROJECTS = [
       { name:'Smart City Mobility Platform', domain:'data',     stack:'Power BI · Python · SQL',        desc:'Integrates Delhi Bus GTFS, Metro GTFS, traffic, weather and demographic data into a comprehensive mobility analytics dashboard for city-planning insights.', url:'https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform' },
       { name:'Dine-Luxe',                    domain:'dev',      stack:'React · Flask · REST API',        desc:'Modern restaurant discovery platform with real-time ordering, user authentication, and an intelligent recommendation engine.',                               url:'https://github.com/Sameer-2904/Dine-Luxe', live:'https://sameer-2904.github.io/Dine-Luxe/' },
       { name:'Network IDS',                  domain:'security', stack:'Python · Flask · Scapy',          desc:'Real-time network monitor that detects port scanning, brute-force and DoS-pattern behavior, with a live Flask alert dashboard.',                           url:'https://github.com/Sameer-2904/IDS' },
@@ -3917,6 +3979,26 @@
       { name:'Automotive Website - VELTRON',          domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'An immersive, digital showroom for VELTRON, a fictional ultra-luxury performance automotive brand. Built as a cinematic scroll experience around an original open-wheel hypercar rendered in real-time 3D — no stock photography, no licensed vehicle designs, no external CDN dependencies.',                                 url:'https://github.com/Sameer-2904/Automotive', live:'https://sameer-2904.github.io/Automotive/' },
       { name:'GYM Website',                  domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'Modern responsive fitness-centre website with membership details, class schedules, trainer profiles and a member portal.',                                 url:'https://github.com/Sameer-2904/GYM', live:'https://sameer-2904.github.io/GYM/' },
       { name:'APIShield',               domain:'security',      stack:'Python · Flask',         desc:'Automated API Security Analyzer. Find, explain and report API weaknesses, safely, on targets you are authorized to test.', url:'https://github.com/Sameer-2904/APIShield---Automated-API-Security-Analyzer' },
+    ];
+
+    // Wheel = Highlighted builds (the 4 featured components)
+    const projects = [
+      { name:'Smart City Mobility', title:'Smart City Mobility Intelligence Platform', domain:'data', badge:'📊 DATA / ANALYTICS',
+        stack:'Power BI · Python · SQL · Data Visualization',
+        desc:'Aggregates 5 datasets into a comprehensive Power BI dashboard enabling data-driven urban mobility decisions with real-time traffic, weather, emissions, transit and parking insights.',
+        url:'https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform' },
+      { name:'Dine-Luxe', title:'Dine-Luxe', domain:'dev', badge:'🍽️ WEB / FULLSTACK',
+        stack:'React · Flask · REST API · Database Design',
+        desc:'Full-stack restaurant discovery platform with React frontend, Flask backend, and intelligent recommendation engine. Features real-time inventory and secure authentication.',
+        live:'https://sameer-2904.github.io/Dine-Luxe/' },
+      { name:'Network IDS', title:'Network Intrusion Detection System', domain:'security', badge:'🔒 SECURITY / SOC',
+        stack:'Python · Flask · Network Monitoring · Real-time Detection',
+        desc:'Real-time network monitor that detects port scanning, brute-force login attempts and DoS-pattern behavior. Persists structured alerts and surfaces them on a Flask dashboard for immediate investigation.',
+        url:'https://github.com/Sameer-2904/IDS' },
+      { name:'Secure Auth + MFA', title:'Secure Authentication System with MFA', domain:'security', badge:'🔐 SECURITY / AUTH',
+        stack:'Python · Flask · JWT · TOTP · Security Best Practices',
+        desc:'Production-grade authentication service featuring JWT tokens, TOTP-based multi-factor authentication, secure password hashing, and session management. Ready for deployment.',
+        url:'https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA' }
     ];
 
     const domainColor = { security:'var(--cyan)', data:'var(--amber)', dev:'var(--violet)' };
@@ -4005,8 +4087,8 @@
       liveEl.textContent = p.name + ' selected';
 
       // Update info panel
-      infoTitle.textContent = p.name;
-      infoTag.textContent   = lbl;
+      infoTitle.textContent = p.title || p.name;
+      infoTag.textContent   = p.badge || lbl;
       infoTag.style.cssText = `background:color-mix(in srgb,${col} 12%,transparent);color:${col};border-color:color-mix(in srgb,${col} 40%,transparent)`;
       infoBox.style.borderTopColor = col;
       infoDesc.textContent  = p.desc;
@@ -4067,6 +4149,338 @@
     // Init — show first project and start idle
     goTo(0);
     scheduleIdle();
+  })();
+
+
+  // ---------- Spiral Flux (Selected builds) ----------
+  (function(){
+    const projects = window.__SB_PROJECTS || [];
+    const stage = document.getElementById('sfStage');
+    const helix = document.getElementById('sfHelix');
+    if(!stage || !helix || !projects.length) return;
+
+    const infoBox  = document.getElementById('sfInfo');
+    const infoTitle= document.getElementById('sfInfoTitle');
+    const infoTag  = document.getElementById('sfInfoTag');
+    const infoDesc = document.getElementById('sfInfoDesc');
+    const infoStack= document.getElementById('sfInfoStack');
+    const infoLinks= document.getElementById('sfInfoLinks');
+
+    const domainColor = { security:'var(--cyan)', data:'var(--amber)', dev:'var(--violet)' };
+    const domainLabel = { security:'SECURITY',    data:'DATA',         dev:'WEB DEV'       };
+    const GH_SVG = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+
+    // Photos: drop images in ./projects/ named 01.jpg, 02.jpg ... (in project order),
+    // or set `img:'path'` on a project in the array above. Until a photo loads, a themed placeholder shows.
+    const imgOf = pi => projects[pi].img || ('./projects/' + String(pi + 1).padStart(2, '0') + '.jpg');
+    const AR = [1.45, 1.6, 1.3, 1.7, 1.5, 1.2, 1.3, 1.55, 1.4, 1.25, 1.6, 1.4];   // tile aspect ratios (w/h)
+
+    const P = projects.length, COPIES = 1, N = P * COPIES, S = 6;
+    const STEP = 105;                 // degrees between neighbouring projects around the cylinder
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const hasImg = [];
+
+    function art(pi, w, h, left){
+      const p = projects[pi], u = w / 100;
+      const col = domainColor[p.domain] || 'var(--cyan)';
+      const num = String(pi + 1).padStart(2, '0');
+      const f = m => (u * m).toFixed(1) + 'px';
+      return '<span class="sf-art" style="left:'+(-left).toFixed(2)+'px;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;--c:'+col+';background-image:url(\''+imgOf(pi)+'\')">'+
+        '<span class="sf-ph"><span class="sf-ghost" style="font-size:'+f(52)+'">'+num+'</span></span>'+
+        '<span class="sf-top"><span class="sf-no" style="font-size:'+f(4.4)+'">'+num+'</span><span class="sf-dom" style="font-size:'+f(3.3)+'">'+(domainLabel[p.domain]||'')+'</span></span>'+
+        '<span class="sf-cap" style="font-size:'+f(6)+'">'+esc(p.name)+'</span></span>';
+    }
+
+    // ----- info panel -----
+    let cards = [], selected = 0;
+    function select(pi){
+      selected = pi;
+      const p = projects[pi], col = domainColor[p.domain] || 'var(--cyan)';
+      cards.forEach(c => c.classList.toggle('is-sel', +c.dataset.p === pi));
+      infoTitle.textContent = p.name;
+      infoTag.textContent   = domainLabel[p.domain] || '';
+      infoTag.style.cssText = 'background:color-mix(in srgb,' + col + ' 12%,transparent);color:' + col + ';border-color:color-mix(in srgb,' + col + ' 40%,transparent)';
+      infoBox.style.borderTopColor = col;
+      infoDesc.textContent  = p.desc;
+      infoStack.textContent = '// ' + p.stack;
+      infoLinks.innerHTML = '';
+      if(p.live){
+        const a = document.createElement('a');
+        a.href = p.live; a.target = '_blank'; a.rel = 'noopener';
+        a.className = 'pw-info-link'; a.innerHTML = '↗ Live Demo';
+        infoLinks.appendChild(a);
+      }
+      if(p.url){
+        const g = document.createElement('a');
+        g.href = p.url; g.target = '_blank'; g.rel = 'noopener';
+        g.className = 'pw-info-link'; g.innerHTML = GH_SVG + ' GitHub';
+        infoLinks.appendChild(g);
+      }
+      infoBox.classList.add('visible');
+    }
+
+    // ----- state -----
+    let R = 350, H = 780;
+    let rot = 0, spin = 0, spinVel = 0, clock = 0;
+    let speed = reduce ? 0 : 1;
+    const ROT_PER_SEC = 8;            // slow drift (degrees per second)
+    let hovering = false, dragging = false, moved = false, focused = false;
+
+    // ----- build: every tile is a curved strip of S slices wrapped on a cylinder -----
+    function build(){
+      helix.innerHTML = ''; cards = [];
+      const sw_ = stage.clientWidth;
+      const w = sw_ < 700 ? 118 : Math.min(230, Math.max(170, sw_ * 0.19));
+      R = Math.min(w * 1.9, sw_ / 2 - 16);
+      // keep every tile fully inside the stage (account for perspective + tilt), so none is ever cut off
+      const persp = parseFloat(getComputedStyle(stage).perspective) || 1900;
+      const k = persp / Math.max(persp - R, 1);
+      const hmax = w / Math.min.apply(null, AR);
+      H = Math.max(0, stage.clientHeight * 0.9 / k - hmax - 16);
+      helix.style.top = 'calc(50% - ' + Math.round(R * Math.sin(5 * Math.PI / 180) * k * 1.0) + 'px)';
+      for(let i = 0; i < N; i++){
+        const pi = i % P, h = w / AR[pi % AR.length], sw = w / S;
+        const el = document.createElement('div');
+        el.className = 'sf-card'; el.dataset.p = pi;
+        el.setAttribute('role', 'button');
+        if(i < P){ el.tabIndex = 0; el.setAttribute('aria-label', projects[pi].name + ' — view details'); }
+        else { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
+        let html = '';
+        for(let j = 0; j < S; j++){
+          const u = (j + 0.5) / S - 0.5;
+          const alpha = (u * w / R) * 180 / Math.PI;
+          html += '<span class="sf-sl" style="left:'+(-sw/2).toFixed(2)+'px;top:'+(-h/2).toFixed(2)+'px;width:'+(sw+2).toFixed(2)+'px;height:'+h.toFixed(2)+'px;transform:rotateY('+alpha.toFixed(3)+'deg) translateZ('+R.toFixed(1)+'px)">'+art(pi, w, h, j * sw)+'</span>';
+        }
+        el.innerHTML = html;
+        el.addEventListener('click', () => { if(!moved) select(pi); });
+        el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(pi); } });
+        helix.appendChild(el); cards.push(el);
+      }
+      cards.forEach(c => { c.classList.toggle('is-sel', +c.dataset.p === selected); if(hasImg[+c.dataset.p]) c.classList.add('has-img'); });
+      render();
+    }
+
+    function render(){
+      for(let i = 0; i < cards.length; i++){
+        const t = N > 1 ? i / (N - 1) : 0.5;
+        const y = (0.5 - t) * H + Math.sin(clock * 0.6 + i * 1.7) * 7;   // tiny bob keeps it feeling alive
+        const ang = -(i * STEP + rot) + spin;
+        cards[i].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) rotateY(' + ang.toFixed(2) + 'deg)';
+      }
+    }
+
+    let last = performance.now(), visible = false, raf = 0;
+    function tick(now){
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const target = (hovering || dragging || focused || reduce) ? 0 : 1;
+      speed += (target - speed) * Math.min(1, dt * 5);
+      rot += dt * ROT_PER_SEC * speed; clock += dt * speed;
+      if(!dragging && Math.abs(spinVel) > 0.01){ spin += spinVel; spinVel *= 0.94; }
+      render();
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    }
+    function start(){ if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); } }
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible) start(); }, { threshold:0.01 }).observe(stage);
+
+    // ----- interaction -----
+    stage.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') hovering = true; });
+    stage.addEventListener('pointerleave', () => { hovering = false; });
+    stage.addEventListener('focusin',  () => { focused = true;  });
+    stage.addEventListener('focusout', () => { focused = false; });
+    let sx = 0, lx = 0;
+    stage.addEventListener('pointerdown', e => {
+      if(e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true; moved = false; sx = lx = e.clientX; spinVel = 0;
+    });
+    window.addEventListener('pointermove', e => {
+      if(!dragging) return;
+      const dx = e.clientX - lx; lx = e.clientX;
+      if(Math.abs(e.clientX - sx) > 6){ moved = true; stage.classList.add('is-drag'); }
+      if(moved){ spin += dx * 0.35; spinVel = dx * 0.35; if(!visible) render(); }
+    });
+    const endDrag = () => { if(!dragging) return; dragging = false; stage.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('keydown', e => {
+      if(e.key === 'ArrowLeft')  { spin -= 20; render(); }
+      if(e.key === 'ArrowRight') { spin += 20; render(); }
+    });
+
+    let rz = 0, lastW = stage.clientWidth;
+    window.addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => { if(Math.abs(stage.clientWidth - lastW) > 4){ lastW = stage.clientWidth; build(); } }, 200);
+    });
+
+    build();
+    select(0);
+    projects.forEach((_, pi) => {
+      const im = new Image();
+      im.onload = () => { hasImg[pi] = true; cards.forEach(c => { if(+c.dataset.p === pi) c.classList.add('has-img'); }); };
+      im.src = imgOf(pi);
+    });
+  })();
+
+  // ---------- Dotted handshake (Let's build something) ----------
+  (function(){
+    const canvas = document.getElementById('hsCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const WHITE = '#E7ECF5', CYAN = '#4CC9F0';
+    const DW = 760, DH = 300;                     // design space the hands are drawn in
+    let W = 0, H = 0, dpr = 1, sc = 1;
+    let parts = [], strays = [];
+    let T = 0, last = 0, raf = 0, visible = false;
+    const mouse = { x:-999, y:-999 };
+
+    function rr(o, x, y, w, h, r){
+      o.beginPath();
+      o.moveTo(x + r, y);
+      o.arcTo(x + w, y,     x + w, y + h, r);
+      o.arcTo(x + w, y + h, x,     y + h, r);
+      o.arcTo(x,     y + h, x,     y,     r);
+      o.arcTo(x,     y,     x + w, y,     r);
+      o.closePath();
+    }
+    // carve a thin gap around the shape, then fill it -> overlapping parts stay readable as dots
+    function piece(o, color, path){
+      path(); o.globalCompositeOperation = 'destination-out'; o.lineWidth = 8; o.lineJoin = 'round'; o.stroke();
+      o.globalCompositeOperation = 'source-over'; o.fillStyle = color; path(); o.fill();
+    }
+    function handPath(o){
+      o.beginPath();
+      o.moveTo(150,102); o.lineTo(212,114);
+      o.quadraticCurveTo(232,104,262,102); o.lineTo(352,98);
+      o.quadraticCurveTo(398,98,398,144); o.quadraticCurveTo(398,192,352,198);
+      o.lineTo(262,196); o.quadraticCurveTo(232,194,212,184);
+      o.lineTo(150,196); o.closePath();
+    }
+    function drawHands(o){
+      o.save(); o.translate(60, 0);
+      o.save(); o.translate(640, 0); o.scale(-1, 1);
+      piece(o, CYAN, () => handPath(o));
+      piece(o, CYAN, () => rr(o, 0, 94, 160, 112, 18));
+      o.restore();
+      piece(o, WHITE, () => handPath(o));
+      piece(o, WHITE, () => rr(o, 0, 94, 160, 112, 18));
+      o.globalCompositeOperation = 'destination-out'; o.lineWidth = 5; o.lineCap = 'round';
+      [338, 356, 374].forEach(x => { o.beginPath(); o.moveTo(x, 120); o.lineTo(x, 182); o.stroke(); });
+      o.globalCompositeOperation = 'source-over';
+      for(let i = 0; i < 4; i++) piece(o, CYAN, () => rr(o, 262 + i * 26, 176, 22, 62, 11));
+      o.save(); o.translate(332, 104); o.rotate(0.12);
+      piece(o, CYAN, () => rr(o, -64, -14, 128, 28, 14));
+      o.restore();
+      o.restore();
+    }
+
+    function build(){
+      parts = []; strays = [];
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const o = off.getContext('2d', { willReadFrequently:true });
+      sc = Math.min(W / DW, H / DH) * 0.96;
+      o.setTransform(sc, 0, 0, sc, (W - DW * sc) / 2, (H - DH * sc) / 2);
+      drawHands(o);
+      const d = o.getImageData(0, 0, W, H).data;
+      const step = 3;
+      for(let y = 0; y < H; y += step){
+        for(let x = 0; x < W; x += step){
+          const i = (y * W + x) * 4;
+          if(d[i + 3] > 128){
+            parts.push({
+              x: Math.random() * W, y: Math.random() * H,
+              bx: x, by: y, vx: 0, vy: 0, c: d[i] < 160 ? 1 : 0,
+              k: 0.03 + Math.random() * 0.025, go: Infinity,
+              wx: (Math.random() - .5) * 0.6, wy: (Math.random() - .5) * 0.6,
+              r: 0.7 + Math.random() * 0.55,
+              ph: Math.random() * 6.28
+            });
+          }
+        }
+      }
+      for(let i = 0; i < 22; i++) strays.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15, r:.6+Math.random()*.8, a:.25+Math.random()*.35 });
+      if(reduce){ parts.forEach(p => { p.x = p.bx; p.y = p.by; }); draw(); }
+      else if(formed) form();
+    }
+
+    function resize(){
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.round(r.width); H = Math.round(r.height);
+      if(!W || !H) return;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = WHITE;
+      strays.forEach(s => { ctx.globalAlpha = s.a; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); });
+      ctx.globalAlpha = 0.95;
+      for(let c = 0; c < 2; c++){
+        ctx.fillStyle = c ? CYAN : WHITE;
+        ctx.beginPath();
+        for(let i = 0; i < parts.length; i++){
+          const p = parts[i];
+          if(p.c !== c) continue;
+          ctx.moveTo(p.x + p.r, p.y);
+          ctx.arc(p.x, p.y, p.r, 0, 6.283);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    let formed = false;
+    function form(){
+      formed = true;
+      parts.forEach(p => { p.go = T + Math.random() * 0.9; });
+    }
+
+    function frame(now){
+      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      const f = dt * 60;
+      T += dt;
+      strays.forEach(s => {
+        s.x += s.vx * f; s.y += s.vy * f;
+        if(s.x < 0) s.x = W; if(s.x > W) s.x = 0;
+        if(s.y < 0) s.y = H; if(s.y > H) s.y = 0;
+      });
+      const RR = Math.max(40, W * 0.08), R2 = RR * RR;
+      const dampSpring = Math.pow(0.8, f), dampFloat = Math.pow(0.96, f);
+      for(let i = 0; i < parts.length; i++){
+        const p = parts[i];
+        let damp = dampFloat;
+        if(T >= p.go){                      // home in on the clasped handshake
+          p.vx += (p.bx + Math.sin(T * 0.9 + p.ph) * 0.3 - p.x) * p.k * f;
+          p.vy += (p.by + Math.cos(T * 0.7 + p.ph * 1.7) * 0.3 - p.y) * p.k * f;
+          damp = dampSpring;
+        } else {                            // still drifting around, scattered
+          p.vx += Math.sin(T * 0.6 + p.ph) * 0.02 * f + p.wx * 0.004 * f;
+          p.vy += Math.cos(T * 0.5 + p.ph) * 0.02 * f + p.wy * 0.004 * f;
+          if(p.x < 0 || p.x > W) p.vx *= -0.8;
+          if(p.y < 0 || p.y > H) p.vy *= -0.8;
+        }
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+        if(d2 < R2){ const d = Math.sqrt(d2) || 1, k = (1 - d / RR) * 0.9 * f; p.vx += dx / d * k; p.vy += dy / d * k; }
+        p.vx *= damp; p.vy *= damp;
+        p.x += p.vx * f; p.y += p.vy * f;
+      }
+      draw();
+      raf = visible && !reduce ? requestAnimationFrame(frame) : 0;
+    }
+    function start(){ if(reduce || raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+
+    canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    canvas.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    canvas.addEventListener('pointerdown', () => { if(reduce) return; parts.forEach(p => { const a = Math.random()*6.283, s = 1.5 + Math.random()*3; p.vx += Math.cos(a)*s; p.vy += Math.sin(a)*s; p.go = Infinity; }); setTimeout(form, 450); });
+    window.addEventListener('resize', () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 150); });
+
+    resize();
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible){ start(); if(!formed) setTimeout(form, 500); } }, { threshold:0.15 }).observe(canvas);
   })();
 
   // ---------- Certificate View All ----------
