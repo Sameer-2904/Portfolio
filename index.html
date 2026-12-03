@@ -35,15 +35,30 @@
   .mono{font-family:'JetBrains Mono',monospace;}
   ::selection{background:var(--cyan); color:#04121c;}
 
-  /* Custom cursor */
-  @media(hover:hover) and (pointer:fine){
-    body{
-      cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="%234CC9F0"/><circle cx="12" cy="12" r="8" fill="none" stroke="%234CC9F0" stroke-width="1" opacity="0.4"/></svg>') 12 12, auto;
-    }
-    a, button, .btn, [role="button"]{
-      cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="%236fd6f5"/><circle cx="12" cy="12" r="8" fill="none" stroke="%236fd6f5" stroke-width="1.5" opacity="0.6"/></svg>') 12 12, pointer;
-    }
+  /* Reticle cursor */
+  #reticle{
+    position:fixed; left:0; top:0; z-index:100000; pointer-events:none;
+    width:32px; height:32px; will-change:transform,width,height;
+    --c:#fff; opacity:0; transition:opacity .25s;
   }
+  #reticle.on{opacity:1}
+  #reticle i{
+    position:absolute; width:9px; height:9px; border:0 solid var(--c);
+    transition:border-color .2s, width .2s, height .2s;
+  }
+  #reticle i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+  #reticle i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+  #reticle i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}
+  #reticle i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+  #reticle b{
+    position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px;
+    border-radius:50%; background:var(--c); transition:opacity .2s, background .2s;
+  }
+  #reticle.hover{--c:var(--cyan)}
+  #reticle.hover b{opacity:0}
+  #reticle.hover i{width:14px;height:14px}
+  #reticle.down i{width:6px;height:6px}
+  @media (hover:none),(pointer:coarse){ #reticle{display:none} }
 
   /* focus visibility */
   a:focus-visible, button:focus-visible{
@@ -5077,6 +5092,63 @@
     }
   }
   requestAnimationFrame(function(n){t0=n;requestAnimationFrame(frame);});
+})();
+</script>
+<div id="reticle"><i></i><i></i><i></i><i></i><b></b></div>
+<script>
+(function(){
+  var el=document.getElementById('reticle');
+  if(!el||matchMedia('(hover:none),(pointer:coarse)').matches) return;
+  var SIZE=32, PAD=8, MAXW=600, MAXH=320;
+  var TARGETS='a,button,[role="button"],.btn,[data-cursor],input,textarea,select,summary,label';
+  var s={x:-999,y:-999,w:SIZE,h:SIZE,r:0}, t={x:-999,y:-999,w:SIZE,h:SIZE,r:0};
+  var hovered=null, wrap=false, first=true, mx=0, my=0, boost=0, SPIN=140; // SPIN = deg/sec
+
+  addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    if(first){s.x=t.x=mx; s.y=t.y=my; first=false; el.classList.add('on');}
+    if(!wrap){
+      boost=Math.min(420,boost+Math.hypot(e.movementX,e.movementY)*6);
+      t.x=mx; t.y=my;
+    }
+  },{passive:true});
+
+  document.addEventListener('mouseover',function(e){
+    var h=e.target.closest&&e.target.closest(TARGETS);
+    if(h&&h!==hovered){hovered=h; el.classList.add('hover');}
+  });
+  document.addEventListener('mouseout',function(e){
+    if(hovered&&!hovered.contains(e.relatedTarget)){
+      hovered=null; wrap=false; el.classList.remove('hover');
+      t.w=SIZE; t.h=SIZE; t.x=mx; t.y=my;
+    }
+  });
+  addEventListener('mousedown',function(){el.classList.add('down');});
+  addEventListener('mouseup',function(){el.classList.remove('down');});
+  document.addEventListener('mouseleave',function(){el.classList.remove('on');});
+  document.addEventListener('mouseenter',function(){if(!first)el.classList.add('on');});
+
+  function lerp(a,b,k){return a+(b-a)*k;}
+  var last=performance.now();
+  (function loop(now){
+    var dt=Math.min(.05,(now-last)/1000||0); last=now;
+    boost*=Math.exp(-3*dt);
+    if(hovered){
+      var b=hovered.getBoundingClientRect();
+      wrap=b.width<=MAXW&&b.height<=MAXH;      // huge elements: just recolor, don't wrap
+      if(wrap){
+        t.x=b.left+b.width/2; t.y=b.top+b.height/2;
+        t.w=b.width+PAD*2; t.h=b.height+PAD*2;
+      }else{ t.x=mx; t.y=my; t.w=SIZE; t.h=SIZE; }
+    }
+    if(wrap) s.r=lerp(s.r,Math.round(s.r/360)*360,.15);   // settle upright on the button
+    else     s.r+=(SPIN+boost)*dt;                        // keep spinning
+    s.x=lerp(s.x,t.x,.18); s.y=lerp(s.y,t.y,.18);
+    s.w=lerp(s.w,t.w,.2);  s.h=lerp(s.h,t.h,.2);
+    el.style.width=s.w+'px'; el.style.height=s.h+'px';
+    el.style.transform='translate3d('+(s.x-s.w/2)+'px,'+(s.y-s.h/2)+'px,0) rotate('+s.r+'deg)';
+    requestAnimationFrame(loop);
+  })(last);
 })();
 </script>
 </body>
