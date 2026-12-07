@@ -5160,7 +5160,7 @@
   var el=document.getElementById('reticle');
   if(!el||matchMedia('(hover:none),(pointer:coarse)').matches) return;
   var SIZE=32, PAD=8, MAXW=600, MAXH=320;
-  var TARGETS='a,button,[role="button"],.btn,[data-cursor],input,textarea,select,summary,label';
+  var TARGETS='a,button,[role="button"],[onclick],.cert-gallery-item,.btn,[data-cursor],input,textarea,select,summary,label';
   var s={x:-999,y:-999,w:SIZE,h:SIZE,r:0}, t={x:-999,y:-999,w:SIZE,h:SIZE,r:0};
   var hovered=null, wrap=false, first=true, mx=0, my=0, boost=0, SPIN=140; // SPIN = deg/sec
 
