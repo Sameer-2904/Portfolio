@@ -1321,6 +1321,30 @@
   }
   .sf-card.is-sel .sf-art{ box-shadow:inset 0 0 0 2px var(--c), inset 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
   .sf-card:focus-visible .sf-art{ box-shadow:inset 0 0 0 2px var(--c); }
+  /* Hover preview popover (replaces the old panel below the gallery) */
+  .sf-pop{
+    position:absolute; left:0; top:0; z-index:30;
+    width:min(340px, calc(100% - 16px));
+    background:rgba(15,23,41,.96);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border:1px solid var(--border);
+    border-top:2px solid var(--cyan);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(10px) scale(.96); transform-origin:50% 0;
+    will-change:translate, transform, opacity;
+    transition:opacity .22s cubic-bezier(.4,0,.2,1), transform .22s cubic-bezier(.4,0,.2,1), visibility 0s linear .22s;
+  }
+  .sf-pop.visible{
+    opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) scale(1);
+    transition:opacity .26s cubic-bezier(.2,.8,.2,1), transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s;
+  }
+  .sf-pop .pw-info-top{ margin-bottom:8px; }
+  .sf-pop .pw-info-desc{ font-size:13px; margin-bottom:10px; }
+  .sf-pop .pw-info-stack{ margin-bottom:12px; }
+  .sf-pop .pw-info-link{ padding:7px 12px; }
   .sf-hint{
     margin:12px 0 0;
     font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
@@ -2423,9 +2447,9 @@
           <div class="sf-stage" id="sfStage" role="region" aria-label="Spiral Flux project gallery">
             <div class="sf-helix" id="sfHelix"></div>
           </div>
-          <p class="sf-hint">// hover to pause · drag to spin · click a card</p>
+          <p class="sf-hint">// hover a card for preview · drag to spin</p>
 
-          <div class="pw-info" id="sfInfo" aria-live="polite" aria-atomic="true">
+          <div class="sf-pop" id="sfInfo" aria-live="polite" aria-atomic="true">
             <div class="pw-info-top">
               <div class="pw-info-title" id="sfInfoTitle"></div>
               <div class="pw-info-tag" id="sfInfoTag"></div>
@@ -3983,16 +4007,16 @@
   (function(){
     const allProjects = window.__SB_PROJECTS = [
       { name:'Smart City Mobility Platform', domain:'data',     stack:'Power BI · Python · SQL',        desc:'Integrates Delhi Bus GTFS, Metro GTFS, traffic, weather and demographic data into a comprehensive mobility analytics dashboard for city-planning insights.', url:'https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform' },
-      { name:'Dine-Luxe',                    domain:'dev',      stack:'React · Flask · REST API',        desc:'Modern restaurant discovery platform with real-time ordering, user authentication, and an intelligent recommendation engine.',                               url:'https://github.com/Sameer-2904/Dine-Luxe', live:'https://sameer-2904.github.io/Dine-Luxe/' },
+      { name:'Dine-Luxe',                    domain:'dev',      stack:'React · Flask · REST API',        desc:'Modern restaurant discovery platform with real-time ordering, user authentication, and an intelligent recommendation engine.',                               live:'https://sameer-2904.github.io/Dine-Luxe/' },
       { name:'Network IDS',                  domain:'security', stack:'Python · Flask · Scapy',          desc:'Real-time network monitor that detects port scanning, brute-force and DoS-pattern behavior, with a live Flask alert dashboard.',                           url:'https://github.com/Sameer-2904/IDS' },
       { name:'Secure Auth + MFA',            domain:'security', stack:'Flask · JWT · TOTP',              desc:'Production-grade authentication service with TOTP-based multi-factor auth, bcrypt password hashing and JWT session tokens.',                              url:'https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA' },
       { name:'AI Hygiene Detector',          domain:'security', stack:'Python · AI · ML',                desc:'AI-assisted safety tool that flags phishing attempts, suspicious URLs, social-engineering patterns and credential-theft threats.',                         url:'https://github.com/Sameer-2904/AI-Digital-Hygiene-Threat-Detection-System' },
       { name:'Currency Auth System',         domain:'security', stack:'Python · Computer Vision',        desc:'ML system for detecting and authenticating Indian currency notes using image processing and classification models.',                                       url:'https://github.com/Sameer-2904/Indian-Currency-Authentication-System' },
       { name:'CyberSec Chatbot',             domain:'security', stack:'Python · NLP · Flask',            desc:'Educational chatbot that teaches cybersecurity best practices, threat detection and security awareness through conversational AI.',                        url:'https://github.com/Sameer-2904/Cybersecurity-Awareness-Chatbot' },
-      { name:'Real-Estate Nestora',              domain:'dev', stack:'HTML · CSS · JavaScript',                  desc:'An immersive, cinematic landing experience for a fictional luxury real-estate brand,built as a self-initiated portfolio piece.',                                                  url:'https://github.com/Sameer-2904/Real-Estate', live:'https://sameer-2904.github.io/Real-Estate/' },
-      { name:'Luxury Watch - AURELIS HOROLOGY',      domain:'dev',     stack:'HTML · CSS · Javascript',           desc:'An immersive, cinematic website for a fictional independent luxury watchmaker. Built as a digital haute-horlogerie experience: scroll-driven storytelling, a procedural 3D watch, macro craftsmanship detail, and a live product configurator.',                     url:'https://github.com/Sameer-2904/Luxury-Watch', live:'https://sameer-2904.github.io/Luxury-Watch/' },
-      { name:'Automotive Website - VELTRON',          domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'An immersive, digital showroom for VELTRON, a fictional ultra-luxury performance automotive brand. Built as a cinematic scroll experience around an original open-wheel hypercar rendered in real-time 3D — no stock photography, no licensed vehicle designs, no external CDN dependencies.',                                 url:'https://github.com/Sameer-2904/Automotive', live:'https://sameer-2904.github.io/Automotive/' },
-      { name:'GYM Website',                  domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'Modern responsive fitness-centre website with membership details, class schedules, trainer profiles and a member portal.',                                 url:'https://github.com/Sameer-2904/GYM', live:'https://sameer-2904.github.io/GYM/' },
+      { name:'Real-Estate Nestora',              domain:'dev', stack:'HTML · CSS · JavaScript',                  desc:'An immersive, cinematic landing experience for a fictional luxury real-estate brand,built as a self-initiated portfolio piece.',                                                  live:'https://sameer-2904.github.io/Real-Estate/' },
+      { name:'Luxury Watch - AURELIS HOROLOGY',      domain:'dev',     stack:'HTML · CSS · Javascript',           desc:'An immersive, cinematic website for a fictional independent luxury watchmaker. Built as a digital haute-horlogerie experience: scroll-driven storytelling, a procedural 3D watch, macro craftsmanship detail, and a live product configurator.',                     live:'https://sameer-2904.github.io/Luxury-Watch/' },
+      { name:'Automotive Website - VELTRON',          domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'An immersive, digital showroom for VELTRON, a fictional ultra-luxury performance automotive brand. Built as a cinematic scroll experience around an original open-wheel hypercar rendered in real-time 3D — no stock photography, no licensed vehicle designs, no external CDN dependencies.',                                 live:'https://sameer-2904.github.io/Automotive/' },
+      { name:'GYM Website',                  domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'Modern responsive fitness-centre website with membership details, class schedules, trainer profiles and a member portal.',                                 live:'https://sameer-2904.github.io/GYM/' },
       { name:'APIShield',               domain:'security',      stack:'Python · Flask',         desc:'Automated API Security Analyzer. Find, explain and report API weaknesses, safely, on targets you are authorized to test.', url:'https://github.com/Sameer-2904/APIShield---Automated-API-Security-Analyzer' },
     ];
 
@@ -4180,6 +4204,7 @@
     const infoDesc = document.getElementById('sfInfoDesc');
     const infoStack= document.getElementById('sfInfoStack');
     const infoLinks= document.getElementById('sfInfoLinks');
+    const wrap = stage.parentElement;
 
     const domainColor = { security:'var(--cyan)', data:'var(--amber)', dev:'var(--violet)' };
     const domainLabel = { security:'SECURITY',    data:'DATA',         dev:'WEB DEV'       };
@@ -4208,9 +4233,10 @@
     }
 
     // ----- info panel -----
-    let cards = [], selected = 0;
-    function select(pi){
-      selected = pi;
+    let cards = [], selected = -1, activeEl = null, hideT = 0, px = 0, py = 0, havePos = false;
+    function select(pi, el){
+      clearTimeout(hideT);
+      selected = pi; activeEl = el || cards.find(c => +c.dataset.p === pi) || null;
       const p = projects[pi], col = domainColor[p.domain] || 'var(--cyan)';
       cards.forEach(c => c.classList.toggle('is-sel', +c.dataset.p === pi));
       infoTitle.textContent = p.name;
@@ -4233,6 +4259,33 @@
         infoLinks.appendChild(g);
       }
       infoBox.classList.add('visible');
+      position();
+    }
+    function hide(){
+      clearTimeout(hideT);
+      activeEl = null; selected = -1; havePos = false;
+      infoBox.classList.remove('visible');
+      cards.forEach(c => c.classList.remove('is-sel'));
+    }
+    function scheduleHide(){ clearTimeout(hideT); hideT = setTimeout(hide, 260); }
+    function position(){
+      if(!activeEl) return;
+      const wr = wrap.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      activeEl.querySelectorAll('.sf-sl').forEach(sl => {
+        const q = sl.getBoundingClientRect();
+        if(q.left < l) l = q.left; if(q.top < t) t = q.top;
+        if(q.right > r) r = q.right; if(q.bottom > b) b = q.bottom;
+      });
+      const pw = infoBox.offsetWidth, ph = infoBox.offsetHeight;
+      let x = (l + r) / 2 - wr.left - pw / 2;
+      x = Math.max(8, Math.min(wr.width - pw - 8, x));
+      let y = b - wr.top + 6;                                   // below the card
+      if(b + 6 + ph > sr.bottom - 4) y = t - wr.top - ph - 6;   // else above it
+      y = Math.max(sr.top - wr.top + 4, Math.min(sr.bottom - wr.top - ph - 4, y));
+      if(!havePos){ px = x; py = y; havePos = true; }          // first show: appear in place
+      else { px += (x - px) * 0.2; py += (y - py) * 0.2; }       // later: glide smoothly
+      infoBox.style.translate = px.toFixed(2) + 'px ' + py.toFixed(2) + 'px';
     }
 
     // ----- state -----
@@ -4244,7 +4297,7 @@
 
     // ----- build: every tile is a curved strip of S slices wrapped on a cylinder -----
     function build(){
-      helix.innerHTML = ''; cards = [];
+      hide(); helix.innerHTML = ''; cards = [];
       const sw_ = stage.clientWidth;
       const w = sw_ < 700 ? 118 : Math.min(230, Math.max(170, sw_ * 0.19));
       R = Math.min(w * 1.9, sw_ / 2 - 16);
@@ -4268,8 +4321,12 @@
           html += '<span class="sf-sl" style="left:'+(-sw/2).toFixed(2)+'px;top:'+(-h/2).toFixed(2)+'px;width:'+(sw+2).toFixed(2)+'px;height:'+h.toFixed(2)+'px;transform:rotateY('+alpha.toFixed(3)+'deg) translateZ('+R.toFixed(1)+'px)">'+art(pi, w, h, j * sw)+'</span>';
         }
         el.innerHTML = html;
-        el.addEventListener('click', () => { if(!moved) select(pi); });
-        el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(pi); } });
+        el.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !dragging) select(pi, el); });
+        el.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') scheduleHide(); });
+        el.addEventListener('click', () => { if(!moved) select(pi, el); });
+        el.addEventListener('focus', () => select(pi, el));
+        el.addEventListener('blur', scheduleHide);
+        el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(pi, el); } if(e.key === 'Escape') hide(); });
         helix.appendChild(el); cards.push(el);
       }
       cards.forEach(c => { c.classList.toggle('is-sel', +c.dataset.p === selected); if(hasImg[+c.dataset.p]) c.classList.add('has-img'); });
@@ -4293,6 +4350,7 @@
       rot += dt * ROT_PER_SEC * speed; clock += dt * speed;
       if(!dragging && Math.abs(spinVel) > 0.01){ spin += spinVel; spinVel *= 0.94; }
       render();
+      position();
       raf = visible ? requestAnimationFrame(tick) : 0;
     }
     function start(){ if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); } }
@@ -4301,6 +4359,9 @@
     // ----- interaction -----
     stage.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') hovering = true; });
     stage.addEventListener('pointerleave', () => { hovering = false; });
+    infoBox.addEventListener('pointerenter', () => { clearTimeout(hideT); hovering = true; });
+    infoBox.addEventListener('pointerleave', () => { hovering = false; scheduleHide(); });
+    document.addEventListener('pointerdown', e => { if(activeEl && !stage.contains(e.target) && !infoBox.contains(e.target)) hide(); });
     stage.addEventListener('focusin',  () => { focused = true;  });
     stage.addEventListener('focusout', () => { focused = false; });
     let sx = 0, lx = 0;
@@ -4311,7 +4372,7 @@
     window.addEventListener('pointermove', e => {
       if(!dragging) return;
       const dx = e.clientX - lx; lx = e.clientX;
-      if(Math.abs(e.clientX - sx) > 6){ moved = true; stage.classList.add('is-drag'); }
+      if(Math.abs(e.clientX - sx) > 6){ if(!moved) hide(); moved = true; stage.classList.add('is-drag'); }
       if(moved){ spin += dx * 0.35; spinVel = dx * 0.35; if(!visible) render(); }
     });
     const endDrag = () => { if(!dragging) return; dragging = false; stage.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); };
@@ -4329,7 +4390,6 @@
     });
 
     build();
-    select(0);
     projects.forEach((_, pi) => {
       const im = new Image();
       im.onload = () => { hasImg[pi] = true; cards.forEach(c => { if(+c.dataset.p === pi) c.classList.add('has-img'); }); };
