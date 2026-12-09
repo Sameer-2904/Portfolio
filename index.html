@@ -1340,7 +1340,7 @@
     transition:opacity .3s cubic-bezier(.4,0,.2,1), transform .35s cubic-bezier(.4,0,.2,1), visibility 0s linear .35s;
   }
   .sf-pop.visible{
-    opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) scale(1);
+    opacity:1; visibility:visible; pointer-events:none; transform:translateY(0) scale(1);
     transition:opacity .4s cubic-bezier(.22,1,.36,1) .04s, transform .55s cubic-bezier(.22,1,.36,1) .04s, visibility 0s;
   }
 
@@ -1392,6 +1392,8 @@
   @media(prefers-reduced-motion:reduce){
     .sf-ov-bg, .sf-dt-x, .sf-pop, .sf-pop.visible, .sf-art{ transition-duration:.01s !important; transition-delay:0s !important; }
   }
+  /* popover body lets clicks fall through to the card underneath; only its links stay clickable */
+  .sf-pop.visible a{ pointer-events:auto; }
   .sf-pop .pw-info-top{ margin-bottom:8px; }
   .sf-pop .pw-info-desc{ font-size:13px; margin-bottom:10px; }
   .sf-pop .pw-info-stack{ margin-bottom:12px; }
@@ -4057,19 +4059,19 @@
   // ---------- Projects Wheel ----------
   (function(){
     const allProjects = window.__SB_PROJECTS = [
-      { name:'Smart City Mobility Platform', domain:'data',     stack:'Power BI · Python · SQL',        desc:'Integrates Delhi Bus GTFS, Metro GTFS, traffic, weather and demographic data into a comprehensive mobility analytics dashboard for city-planning insights.', url:'https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform' },
-      { name:'Dine-Luxe',                    domain:'dev',      stack:'React · Flask · REST API',        desc:'Modern restaurant discovery platform with real-time ordering, user authentication, and an intelligent recommendation engine.',                               live:'https://sameer-2904.github.io/Dine-Luxe/' },
-      { name:'Network IDS',                  domain:'security', stack:'Python · Flask · Scapy',          desc:'Real-time network monitor that detects port scanning, brute-force and DoS-pattern behavior, with a live Flask alert dashboard.',                           url:'https://github.com/Sameer-2904/IDS' },
-      { name:'Secure Auth + MFA',            domain:'security', stack:'Flask · JWT · TOTP',              desc:'Production-grade authentication service with TOTP-based multi-factor auth, bcrypt password hashing and JWT session tokens.',                              url:'https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA' },
-      { name:'AI Hygiene Detector',          domain:'security', stack:'Python · AI · ML',                desc:'AI-assisted safety tool that flags phishing attempts, suspicious URLs, social-engineering patterns and credential-theft threats.',                         url:'https://github.com/Sameer-2904/AI-Digital-Hygiene-Threat-Detection-System' },
-      { name:'Currency Auth System',         domain:'security', stack:'Python · Computer Vision',        desc:'ML system for detecting and authenticating Indian currency notes using image processing and classification models.',                                       url:'https://github.com/Sameer-2904/Indian-Currency-Authentication-System' },
-      { name:'CyberSec Chatbot',             domain:'security', stack:'Python · NLP · Flask',            desc:'Educational chatbot that teaches cybersecurity best practices, threat detection and security awareness through conversational AI.',                        url:'https://github.com/Sameer-2904/Cybersecurity-Awareness-Chatbot' },
-      { name:'Real-Estate Nestora',              domain:'dev', stack:'HTML · CSS · JavaScript',                  desc:'An immersive, cinematic landing experience for a fictional luxury real-estate brand,built as a self-initiated portfolio piece.',                                                  live:'https://sameer-2904.github.io/Real-Estate/' },
-      { name:'Luxury Watch - AURELIS HOROLOGY',      domain:'dev',     stack:'HTML · CSS · Javascript',           desc:'An immersive, cinematic website for a fictional independent luxury watchmaker. Built as a digital haute-horlogerie experience: scroll-driven storytelling, a procedural 3D watch, macro craftsmanship detail, and a live product configurator.',                     live:'https://sameer-2904.github.io/Luxury-Watch/' },
-      { name:'Automotive Website - VELTRON',          domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'An immersive, digital showroom for VELTRON, a fictional ultra-luxury performance automotive brand. Built as a cinematic scroll experience around an original open-wheel hypercar rendered in real-time 3D — no stock photography, no licensed vehicle designs, no external CDN dependencies.',                                 live:'https://sameer-2904.github.io/Automotive/' },
-      { name:'GYM Website',                  domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'Modern responsive fitness-centre website with membership details, class schedules, trainer profiles and a member portal.',                                 live:'https://sameer-2904.github.io/GYM/' },
-      { name:'APIShield',               domain:'security',      stack:'Python · Flask',         desc:'Automated API Security Analyzer. Find, explain and report API weaknesses, safely, on targets you are authorized to test.', url:'https://github.com/Sameer-2904/APIShield---Automated-API-Security-Analyzer' },
-    ];
+      { name:'Smart City Mobility Platform', domain:'data',     stack:'Power BI · Python · SQL',        desc:'Integrates Delhi Bus GTFS, Metro GTFS, traffic, weather and demographic data into a comprehensive mobility analytics dashboard for city-planning insights.', url:'https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform', img:'./certificates/Smart City.png' },
+      { name:'Dine-Luxe',                    domain:'dev',      stack:'React · Flask · REST API',        desc:'Modern restaurant discovery platform with real-time ordering, user authentication, and an intelligent recommendation engine.',                               live:'https://sameer-2904.github.io/Dine-Luxe/', img:'./certificates/Dine-Luxe.png' },
+      { name:'Network IDS',                  domain:'security', stack:'Python · Flask · Scapy',          desc:'Real-time network monitor that detects port scanning, brute-force and DoS-pattern behavior, with a live Flask alert dashboard.',                           url:'https://github.com/Sameer-2904/IDS', img:'./certificates/network-ids.png' },
+      { name:'Secure Auth + MFA',            domain:'security', stack:'Flask · JWT · TOTP',              desc:'Production-grade authentication service with TOTP-based multi-factor auth, bcrypt password hashing and JWT session tokens.',                              url:'https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA', img:'./certificates/secure-auth-mfa.png' },
+      { name:'AI Hygiene Detector',          domain:'security', stack:'Python · AI · ML',                desc:'AI-assisted safety tool that flags phishing attempts, suspicious URLs, social-engineering patterns and credential-theft threats.',                         url:'https://github.com/Sameer-2904/AI-Digital-Hygiene-Threat-Detection-System', img:'./certificates/ai-hygiene.png' },
+      { name:'Currency Auth System',         domain:'security', stack:'Python · Computer Vision',        desc:'ML system for detecting and authenticating Indian currency notes using image processing and classification models.',                                       url:'https://github.com/Sameer-2904/Indian-Currency-Authentication-System', img:'./certificates/currency-auth.png' },
+      { name:'CyberSec Chatbot',             domain:'security', stack:'Python · NLP · Flask',            desc:'Educational chatbot that teaches cybersecurity best practices, threat detection and security awareness through conversational AI.',                        url:'https://github.com/Sameer-2904/Cybersecurity-Awareness-Chatbot', img:'./certificates/cybersec-chatbot.png' },
+      { name:'Real-Estate Nestora',              domain:'dev', stack:'HTML · CSS · JavaScript',                  desc:'An immersive, cinematic landing experience for a fictional luxury real-estate brand,built as a self-initiated portfolio piece.',                                                  live:'https://sameer-2904.github.io/Real-Estate/', img:'./certificates/real-estate.png' },
+      { name:'Luxury Watch - AURELIS HOROLOGY',      domain:'dev',     stack:'HTML · CSS · Javascript',           desc:'An immersive, cinematic website for a fictional independent luxury watchmaker. Built as a digital haute-horlogerie experience: scroll-driven storytelling, a procedural 3D watch, macro craftsmanship detail, and a live product configurator.',                     live:'https://sameer-2904.github.io/Luxury-Watch/', img:'./certificates/luxury-watch.png' },
+      { name:'Automotive Website - VELTRON',          domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'An immersive, digital showroom for VELTRON, a fictional ultra-luxury performance automotive brand. Built as a cinematic scroll experience around an original open-wheel hypercar rendered in real-time 3D — no stock photography, no licensed vehicle designs, no external CDN dependencies.',                                 live:'https://sameer-2904.github.io/Automotive/', img:'./certificates/automotive.png' },
+      { name:'GYM Website',                  domain:'dev',      stack:'HTML · CSS · JavaScript',         desc:'Modern responsive fitness-centre website with membership details, class schedules, trainer profiles and a member portal.',                                 live:'https://sameer-2904.github.io/GYM/', img:'./certificates/gym.png' },
+      { name:'APIShield',               domain:'security',      stack:'Python · Flask',         desc:'Automated API Security Analyzer. Find, explain and report API weaknesses, safely, on targets you are authorized to test.', url:'https://github.com/Sameer-2904/APIShield---Automated-API-Security-Analyzer', img:'./certificates/api shield.png' },
+    ];5
 
     // Wheel = Highlighted builds (the 4 featured components)
     const projects = [
@@ -4277,7 +4279,7 @@
       const col = domainColor[p.domain] || 'var(--cyan)';
       const num = String(pi + 1).padStart(2, '0');
       const f = m => (u * m).toFixed(1) + 'px';
-      return '<span class="sf-art" style="left:'+(-left).toFixed(2)+'px;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;--c:'+col+';background-image:url(\''+imgOf(pi)+'\')">'+
+      return '<span class="sf-art" style="left:'+(-left).toFixed(2)+'px;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;border-radius:'+(w*0.12).toFixed(1)+'px;--c:'+col+';background-image:url(\''+imgOf(pi)+'\')">'+
         '<span class="sf-ph"><span class="sf-ghost" style="font-size:'+f(52)+'">'+num+'</span></span>'+
         '<span class="sf-top"><span class="sf-no" style="font-size:'+f(4.4)+'">'+num+'</span><span class="sf-dom" style="font-size:'+f(3.3)+'">'+(domainLabel[p.domain]||'')+'</span></span>'+
         '<span class="sf-cap" style="font-size:'+f(6)+'">'+esc(p.name)+'</span></span>';
@@ -4488,14 +4490,16 @@
       dt.style.left = geo.left.toFixed(1) + 'px'; dt.style.top = geo.top.toFixed(1) + 'px';
 
       const from = fromCard(el);
+      cards.forEach(c => { if(c !== el) c.classList.remove('is-gone'); });
       el.classList.add('is-gone');
       ov.classList.add('on'); ov.removeAttribute('aria-hidden');
       void ov.offsetWidth;
       ov.classList.add('show');
       const D = reduce ? 1 : 680;
       dtAnims.push(dt.animate([from, TO_CENTER], { duration:D, easing:EASE_OUT, fill:'both' }));
-      if(!reduce) dtAnims.push(dtBody.animate([{ opacity:0, transform:'translateY(16px)' }, { opacity:1, transform:'none' }], { duration:480, delay:300, easing:EASE_OUT, fill:'both' }));
+      if(!reduce) dtAnims.push(dtBody.animate([{ opacity:0, transform:'translateY(16px)' }, { opacity:1, transform:'none' }], { duration:480, delay:300, easing:EASE_OUT, fill:'backwards' }));
       suppressFocus = true; (viaKey ? dtX : dt).focus({ preventScroll:true }); suppressFocus = false;
+      setTimeout(() => { if(opened && openPi === pi) dtBody.getAnimations().forEach(a => { if(a.playState === 'finished') a.cancel(); }); }, reduce ? 50 : 1000);
     }
 
     function closeDetail(instant){
@@ -4506,6 +4510,7 @@
       let done = false;
       const finish = () => {
         if(done) return; done = true;
+        if(opened){ if(el && el !== openEl) el.classList.remove('is-gone'); return; }   // a newer detail view already opened: leave its animations alone
         clearTimeout(closeTimer);
         ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true');   // hide first, then drop the animations
         dtAnims.forEach(a => a.cancel()); dtAnims = [];
